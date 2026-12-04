@@ -1,0 +1,32 @@
+/* motion stuff: pixel cursor canvas and fade-in reveals */
+
+.motion_cursor_canvas {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* sections only get this class from js, so content is never hidden
+   when scripts fail to load */
+.motion_reveal {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.motion_reveal.motion_reveal_in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* later siblings wait a beat before sliding in */
+.motion_reveal:nth-child(2) { transition-delay: .08s; }
+.motion_reveal:nth-child(3) { transition-delay: .16s; }
+.motion_reveal:nth-child(4) { transition-delay: .24s; }
+
+@media (prefers-reduced-motion: reduce) {
+    .motion_cursor_canvas {
+        display: none;
+    }
+}
